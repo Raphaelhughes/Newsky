@@ -1,6 +1,6 @@
 // Offline cache: the calendar keeps working without a network once it has been opened.
-const CACHE = 'sky-mx19i4be';
-const FILES = ['./', 'index.html', 'app.js?v=mx19i4be', 'tex/earth_day.jpg', 'tex/earth_night.jpg', 'tex/earth_aux.jpg', 'tex/moon.jpg', 'manifest.webmanifest', 'icon-192.png', 'icon-180.png'];
+const CACHE = 'sky-mx65k0am';
+const FILES = ['./', 'index.html', 'app.js?v=mx65k0am', 'tex-earth_day.jpg', 'tex-earth_night.jpg', 'tex-earth_aux.jpg', 'tex-moon.jpg', 'manifest.webmanifest', 'icon-192.png', 'icon-180.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
